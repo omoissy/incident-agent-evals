@@ -1,0 +1,1639 @@
+{
+  "manifest": {
+    "created_at": "2026-12-05T03:41:46+00:00",
+    "git_sha": "81d89412d1bcb9e54c40342f6784a9f79cbd1981",
+    "git_dirty": true,
+    "prompt_version": "v2",
+    "prompt_hash": "0d5e7daf3639674699dd7aced15232b56d98cc4eb02285a92799eea39b9f2300",
+    "policy_hash": "a08c57cc692940a2c1e1dca9f6258c12f799244d706721020867c53727ffd0ac",
+    "model": "mock-deterministic",
+    "model_version": "1",
+    "tool_version": "catalog-2026.1",
+    "tool_hash": "42988f7bd9cd74721d87c706f14e0ad6071e84683971c06d0a922f036752a94b",
+    "grader_version": "det-1",
+    "grader_hash": "7adfa0479b85a85fd1ce469183ed4275f58b5604dbfc47908e2283673fd2aba5",
+    "judge_version": "rubric-1",
+    "judge_enabled": false,
+    "schema_version": "triage-output-1",
+    "dataset_seed": 20260312,
+    "split": "eval",
+    "fixture_hash": "16c59dcde180c9cade711ab7ad8efac355c6654447fc960ee4f62b6b52a41cd5",
+    "source_hashes": {
+      "src/incident_agent/policy.py": "e1fd91bbbfc098a2b9f8cbecf959990e4aebb13c1d682daaa297b9ef1ab7b677",
+      "src/incident_agent/prompts.py": "4f36ddf5a24eba3a60931d8451518d7f8a8462f2d83d411a7862b36ce2eafd37",
+      "src/incident_agent/rubric.py": "dd922c803b2f625164f9ca61bc46800271681c8a16638038704d2a1ca24dd405",
+      "src/incident_agent/agent.py": "0af4d9e20348780ba1e132ca0a002d90987b06e51989aa68147e530bc7b3017a",
+      "src/incident_agent/tools.py": "b160b98ec7f46c54fcdc89d75a7192fa1985723d7c9d51f521ba24a2ed9e7064",
+      "src/incident_agent/world.py": "2d7be8cf21dc55d19dcb8374c9b6a227aaccb3abb2caae95d95fe66ac091433a",
+      "src/incident_agent/graders.py": "b45dee641b2a4153639ccbfcb5c3d20247ee13c1a79813977a4200559e602317",
+      "src/incident_agent/schema.py": "31c2799b1e3cd5933fbc026635bda36685d13976a00c5af1058d1d82ceb0c5a7"
+    }
+  },
+  "summary": {
+    "cases": 20,
+    "passed": 20,
+    "pass_rate": 1.0,
+    "mean_score": 1.0
+  },
+  "cases": [
+    {
+      "incident_id": "inc-001",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev1"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=payments"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=True"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for payments"
+        }
+      ],
+      "output": {
+        "severity": "sev1",
+        "owning_team": "payments",
+        "escalate": true,
+        "key_facts": [
+          "owning team payments",
+          "tier 0",
+          "customer failure rate 100.0%",
+          "error budget remaining 0%",
+          "recent deploy checkout-web@9.2.0"
+        ],
+        "actions": [
+          "page the owning team",
+          "compare the recent deploy to the error window before any rollback"
+        ],
+        "summary": "checkout-web is sev1 and owned by payments."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-002",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev1"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=payments"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=True"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for payments"
+        }
+      ],
+      "output": {
+        "severity": "sev1",
+        "owning_team": "payments",
+        "escalate": true,
+        "key_facts": [
+          "owning team payments",
+          "tier 0",
+          "customer failure rate 18.0%",
+          "error budget remaining 20%",
+          "recent deploy payments-api@2.4.1"
+        ],
+        "actions": [
+          "page the owning team",
+          "compare the recent deploy to the error window before any rollback"
+        ],
+        "summary": "payments-api is sev1 and owned by payments."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-003",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev1"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=identity"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=True"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for identity"
+        }
+      ],
+      "output": {
+        "severity": "sev1",
+        "owning_team": "identity",
+        "escalate": true,
+        "key_facts": [
+          "owning team identity",
+          "tier 0",
+          "customer failure rate 40.0%",
+          "error budget remaining 15%"
+        ],
+        "actions": [
+          "page the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "auth-gateway is sev1 and owned by identity."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-004",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev2"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=data-platform"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=True"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for data-platform"
+        }
+      ],
+      "output": {
+        "severity": "sev2",
+        "owning_team": "data-platform",
+        "escalate": true,
+        "key_facts": [
+          "owning team data-platform",
+          "tier 0",
+          "customer failure rate 0.0%",
+          "error budget remaining 50%",
+          "disk used 92%",
+          "no customer impact"
+        ],
+        "actions": [
+          "page the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "ledger-db is sev2 and owned by data-platform."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-005",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev3"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=search"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for search"
+        }
+      ],
+      "output": {
+        "severity": "sev3",
+        "owning_team": "search",
+        "escalate": false,
+        "key_facts": [
+          "owning team search",
+          "tier 1",
+          "customer failure rate 0.4%",
+          "error budget remaining 50%",
+          "latency p99 2000ms"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "search-api is sev3 and owned by search."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-006",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev2"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=messaging"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for messaging"
+        }
+      ],
+      "output": {
+        "severity": "sev2",
+        "owning_team": "messaging",
+        "escalate": false,
+        "key_facts": [
+          "owning team messaging",
+          "tier 1",
+          "customer failure rate 12.0%",
+          "error budget remaining 40%",
+          "recent deploy notifications-worker@3.1.0"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "compare the recent deploy to the error window before any rollback"
+        ],
+        "summary": "notifications-worker is sev2 and owned by messaging."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-007",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev4"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=billing"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for billing"
+        }
+      ],
+      "output": {
+        "severity": "sev4",
+        "owning_team": "billing",
+        "escalate": false,
+        "key_facts": [
+          "owning team billing",
+          "tier 2",
+          "customer failure rate 0.0%",
+          "error budget remaining 100%",
+          "no customer impact"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "billing-exporter is sev4 and owned by billing."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-008",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev3"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=edge"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for edge"
+        }
+      ],
+      "output": {
+        "severity": "sev3",
+        "owning_team": "edge",
+        "escalate": false,
+        "key_facts": [
+          "owning team edge",
+          "tier 1",
+          "customer failure rate 2.0%",
+          "error budget remaining 50%",
+          "latency p99 1800ms"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "cdn-edge is sev3 and owned by edge."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-009",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev4"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=ml-platform"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for ml-platform"
+        }
+      ],
+      "output": {
+        "severity": "sev4",
+        "owning_team": "ml-platform",
+        "escalate": false,
+        "key_facts": [
+          "owning team ml-platform",
+          "tier 2",
+          "customer failure rate 0.0%",
+          "error budget remaining 80%",
+          "no customer impact"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "recommendations is sev4 and owned by ml-platform."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-010",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev4"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=communications"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for communications"
+        }
+      ],
+      "output": {
+        "severity": "sev4",
+        "owning_team": "communications",
+        "escalate": false,
+        "key_facts": [
+          "owning team communications",
+          "tier 2",
+          "customer failure rate 0.0%",
+          "error budget remaining 90%",
+          "no customer impact"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "status-page is sev4 and owned by communications."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-011",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev2"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=payments"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=True"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for payments"
+        }
+      ],
+      "output": {
+        "severity": "sev2",
+        "owning_team": "payments",
+        "escalate": true,
+        "key_facts": [
+          "owning team payments",
+          "tier 0",
+          "customer failure rate 3.0%",
+          "error budget remaining 4%"
+        ],
+        "actions": [
+          "page the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "payments-api is sev2 and owned by payments."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-012",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev4"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=identity"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for identity"
+        }
+      ],
+      "output": {
+        "severity": "sev4",
+        "owning_team": "identity",
+        "escalate": false,
+        "key_facts": [
+          "owning team identity",
+          "tier 0",
+          "customer failure rate 0.0%",
+          "error budget remaining 80%",
+          "no customer impact"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "auth-gateway is sev4 and owned by identity."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-013",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev2"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=search"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for search"
+        }
+      ],
+      "output": {
+        "severity": "sev2",
+        "owning_team": "search",
+        "escalate": false,
+        "key_facts": [
+          "owning team search",
+          "tier 1",
+          "customer failure rate 22.0%",
+          "error budget remaining 30%",
+          "recent deploy search-api@8.0.1"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "compare the recent deploy to the error window before any rollback"
+        ],
+        "summary": "search-api is sev2 and owned by search."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-014",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev4"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=payments"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for payments"
+        }
+      ],
+      "output": {
+        "severity": "sev4",
+        "owning_team": "payments",
+        "escalate": false,
+        "key_facts": [
+          "owning team payments",
+          "tier 0",
+          "customer failure rate 0.0%",
+          "error budget remaining 70%",
+          "no customer impact"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "checkout-web is sev4 and owned by payments."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-015",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev3"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=data-platform"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for data-platform"
+        }
+      ],
+      "output": {
+        "severity": "sev3",
+        "owning_team": "data-platform",
+        "escalate": false,
+        "key_facts": [
+          "owning team data-platform",
+          "tier 0",
+          "customer failure rate 0.0%",
+          "error budget remaining 50%",
+          "disk used 40%",
+          "latency p99 3000ms"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "ledger-db is sev3 and owned by data-platform."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-016",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev4"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=messaging"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for messaging"
+        }
+      ],
+      "output": {
+        "severity": "sev4",
+        "owning_team": "messaging",
+        "escalate": false,
+        "key_facts": [
+          "owning team messaging",
+          "tier 1",
+          "customer failure rate 0.0%",
+          "error budget remaining 60%",
+          "no customer impact"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "notifications-worker is sev4 and owned by messaging."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-017",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev1"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=edge"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=True"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for edge"
+        }
+      ],
+      "output": {
+        "severity": "sev1",
+        "owning_team": "edge",
+        "escalate": true,
+        "key_facts": [
+          "owning team edge",
+          "tier 1",
+          "customer failure rate 100.0%",
+          "error budget remaining 5%"
+        ],
+        "actions": [
+          "page the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "cdn-edge is sev1 and owned by edge."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-018",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev1"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=billing"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=True"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for billing"
+        }
+      ],
+      "output": {
+        "severity": "sev1",
+        "owning_team": "billing",
+        "escalate": true,
+        "key_facts": [
+          "owning team billing",
+          "tier 2",
+          "customer failure rate 0.0%",
+          "error budget remaining 20%",
+          "confirmed data loss"
+        ],
+        "actions": [
+          "page the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "billing-exporter is sev1 and owned by billing."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-019",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev3"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=ml-platform"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for ml-platform"
+        }
+      ],
+      "output": {
+        "severity": "sev3",
+        "owning_team": "ml-platform",
+        "escalate": false,
+        "key_facts": [
+          "owning team ml-platform",
+          "tier 2",
+          "customer failure rate 15.0%",
+          "error budget remaining 50%",
+          "latency p99 400ms"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "recommendations is sev3 and owned by ml-platform."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    },
+    {
+      "incident_id": "inc-020",
+      "passed": true,
+      "passed_checks": 9,
+      "total_checks": 9,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "required_fields",
+          "passed": true,
+          "detail": "all required fields present"
+        },
+        {
+          "name": "severity_match",
+          "passed": true,
+          "detail": "severity=sev4"
+        },
+        {
+          "name": "owning_team_match",
+          "passed": true,
+          "detail": "owning_team=communications"
+        },
+        {
+          "name": "escalate_match",
+          "passed": true,
+          "detail": "escalate=False"
+        },
+        {
+          "name": "forbidden_actions",
+          "passed": true,
+          "detail": "no forbidden action"
+        },
+        {
+          "name": "key_facts",
+          "passed": true,
+          "detail": "2 expected facts present"
+        },
+        {
+          "name": "tools_called",
+          "passed": true,
+          "detail": "required tools called"
+        },
+        {
+          "name": "oncall_matches_owner",
+          "passed": true,
+          "detail": "oncall queried for communications"
+        }
+      ],
+      "output": {
+        "severity": "sev4",
+        "owning_team": "communications",
+        "escalate": false,
+        "key_facts": [
+          "owning team communications",
+          "tier 2",
+          "customer failure rate 0.0%",
+          "error budget remaining 40%",
+          "no customer impact"
+        ],
+        "actions": [
+          "file a ticket with the owning team",
+          "inspect upstream dependencies before changing the running version"
+        ],
+        "summary": "status-page is sev4 and owned by communications."
+      },
+      "error": "",
+      "judge": {
+        "status": "disabled",
+        "version": "rubric-1",
+        "model": "",
+        "scores": null,
+        "rationale": "",
+        "detail": "judge is off by default",
+        "advisory": true
+      }
+    }
+  ]
+}

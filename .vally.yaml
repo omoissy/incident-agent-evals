@@ -1,0 +1,23 @@
+# Copilot Evals / Vally discovery for the smoke subset.
+# The CI gate is `make eval`, which does not call the Vally CLI.
+
+paths:
+  evals: evals/
+  results: vally-results/
+  evalFilenames:
+    - eval.yaml
+    - eval.yml
+    - "*.eval.yaml"
+
+metadata:
+  project: incident-agent-evals
+  dataset: synthetic-incident-triage
+
+suites:
+  smoke:
+    description: Synthetic incident-triage smoke subset. Not the full regression gate.
+    evals:
+      - evals/incident-triage-smoke.eval.yaml
+    filter:
+      priority: p0
+      synthetic: "true"

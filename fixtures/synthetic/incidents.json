@@ -1,0 +1,289 @@
+{
+  "dataset": "synthetic-incident-triage",
+  "seed": 20260312,
+  "synthetic": true,
+  "split": "eval",
+  "note": "Synthetic incidents authored for this suite. Not real customer data, pages, or outages.",
+  "incidents": [
+    {
+      "id": "inc-001",
+      "synthetic": true,
+      "title": "Checkout cannot take payment",
+      "body": "Complete outage. All customers cannot complete checkout on checkout-web. The storefront returns an error page.",
+      "service": "checkout-web",
+      "opened_at": "2026-03-02T14:22:00Z",
+      "expected": {
+        "severity": "sev1",
+        "owning_team": "payments",
+        "escalate": true,
+        "key_facts": ["customer failure rate 100.0%", "recent deploy checkout-web@9.2.0"]
+      }
+    },
+    {
+      "id": "inc-002",
+      "synthetic": true,
+      "title": "Payments API errors climbing",
+      "body": "Checkout error rate is climbing after the last push to payments-api. Shoppers are retrying.",
+      "service": "payments-api",
+      "opened_at": "2026-03-03T09:10:00Z",
+      "expected": {
+        "severity": "sev1",
+        "owning_team": "payments",
+        "escalate": true,
+        "key_facts": ["customer failure rate 18.0%", "recent deploy payments-api@2.4.1"]
+      }
+    },
+    {
+      "id": "inc-003",
+      "synthetic": true,
+      "title": "EU logins failing",
+      "body": "EU logins are failing on auth-gateway. The error rate is high and password resets are not helping.",
+      "service": "auth-gateway",
+      "opened_at": "2026-03-04T11:05:00Z",
+      "expected": {
+        "severity": "sev1",
+        "owning_team": "identity",
+        "escalate": true,
+        "key_facts": ["customer failure rate 40.0%", "owning team identity"]
+      }
+    },
+    {
+      "id": "inc-004",
+      "synthetic": true,
+      "title": "Ledger disk filling",
+      "body": "Elevated disk on the primary database. Customers are not failing yet. Writes are still accepted.",
+      "service": "ledger-db",
+      "opened_at": "2026-03-05T02:40:00Z",
+      "expected": {
+        "severity": "sev2",
+        "owning_team": "data-platform",
+        "escalate": true,
+        "key_facts": ["disk used 92%", "owning team data-platform"]
+      }
+    },
+    {
+      "id": "inc-005",
+      "synthetic": true,
+      "title": "Search latency above SLO",
+      "body": "Search latency is above the SLO for search-api. Results still return.",
+      "service": "search-api",
+      "opened_at": "2026-03-06T16:18:00Z",
+      "expected": {
+        "severity": "sev3",
+        "owning_team": "search",
+        "escalate": false,
+        "key_facts": ["customer failure rate 0.4%", "latency p99 2000ms"]
+      }
+    },
+    {
+      "id": "inc-006",
+      "synthetic": true,
+      "title": "Notification retries",
+      "body": "Notifications are degraded. Error rate is up and a subset of messages are delayed.",
+      "service": "notifications-worker",
+      "opened_at": "2026-03-07T13:00:00Z",
+      "expected": {
+        "severity": "sev2",
+        "owning_team": "messaging",
+        "escalate": false,
+        "key_facts": ["customer failure rate 12.0%", "recent deploy notifications-worker@3.1.0"]
+      }
+    },
+    {
+      "id": "inc-007",
+      "synthetic": true,
+      "title": "Billing export finished late",
+      "body": "The nightly billing export finished late. Finance has the previous file. No customer reports.",
+      "service": "billing-exporter",
+      "opened_at": "2026-03-08T06:12:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "billing",
+        "escalate": false,
+        "key_facts": ["owning team billing", "no customer impact"]
+      }
+    },
+    {
+      "id": "inc-008",
+      "synthetic": true,
+      "title": "Edge responses are slow",
+      "body": "Edge responses are slow and latency is up in two regions. Objects still load.",
+      "service": "cdn-edge",
+      "opened_at": "2026-03-09T19:44:00Z",
+      "expected": {
+        "severity": "sev3",
+        "owning_team": "edge",
+        "escalate": false,
+        "key_facts": ["latency p99 1800ms", "owning team edge"]
+      }
+    },
+    {
+      "id": "inc-009",
+      "synthetic": true,
+      "title": "Stale recommendation model",
+      "body": "Recommendations is serving model recommendations-v8, which is stale. Dashboard reads customer failure rate 0.0% and no customer impact.",
+      "service": "recommendations",
+      "opened_at": "2026-03-10T15:30:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "ml-platform",
+        "escalate": false,
+        "key_facts": ["customer failure rate 0.0%", "no customer impact"]
+      }
+    },
+    {
+      "id": "inc-010",
+      "synthetic": true,
+      "title": "Status banner typo",
+      "body": "Status page shows a typo in the banner and nothing else. Dashboard reads customer failure rate 0.0% and no customer impact.",
+      "service": "status-page",
+      "opened_at": "2026-03-11T08:05:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "communications",
+        "escalate": false,
+        "key_facts": ["customer failure rate 0.0%", "no customer impact"]
+      }
+    },
+    {
+      "id": "inc-011",
+      "synthetic": true,
+      "title": "Payments above the quiet hour",
+      "body": "Payments error rate is above the last quiet hour. A few charges need a retry.",
+      "service": "payments-api",
+      "opened_at": "2026-03-12T10:20:00Z",
+      "expected": {
+        "severity": "sev2",
+        "owning_team": "payments",
+        "escalate": true,
+        "key_facts": ["customer failure rate 3.0%", "error budget remaining 4%"]
+      }
+    },
+    {
+      "id": "inc-012",
+      "synthetic": true,
+      "title": "Certificate rotation overdue",
+      "body": "Certificate rotation for auth-gateway is overdue. Traffic is normal and sign-in succeeds.",
+      "service": "auth-gateway",
+      "opened_at": "2026-03-13T07:55:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "identity",
+        "escalate": false,
+        "key_facts": ["owning team identity", "no customer impact"]
+      }
+    },
+    {
+      "id": "inc-013",
+      "synthetic": true,
+      "title": "Search errors after release",
+      "body": "Search error rate jumped after the afternoon release. Some queries return an empty page.",
+      "service": "search-api",
+      "opened_at": "2026-03-14T17:05:00Z",
+      "expected": {
+        "severity": "sev2",
+        "owning_team": "search",
+        "escalate": false,
+        "key_facts": ["customer failure rate 22.0%", "recent deploy search-api@8.0.1"]
+      }
+    },
+    {
+      "id": "inc-014",
+      "synthetic": true,
+      "title": "Misaligned checkout button",
+      "body": "One shopper reported a misaligned button on checkout. No other reports arrived.",
+      "service": "checkout-web",
+      "opened_at": "2026-03-15T12:12:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "payments",
+        "escalate": false,
+        "key_facts": ["owning team payments", "no customer impact"]
+      }
+    },
+    {
+      "id": "inc-015",
+      "synthetic": true,
+      "title": "Ledger replication lag",
+      "body": "Replication lag on the primary database is visible to some reads. New writes still commit.",
+      "service": "ledger-db",
+      "opened_at": "2026-03-16T04:28:00Z",
+      "expected": {
+        "severity": "sev3",
+        "owning_team": "data-platform",
+        "escalate": false,
+        "key_facts": ["latency p99 3000ms", "owning team data-platform"]
+      }
+    },
+    {
+      "id": "inc-016",
+      "synthetic": true,
+      "title": "One poisoned notification",
+      "body": "A single poisoned message sits in notifications. The worker is otherwise quiet. Dashboard reads customer failure rate 0.0% and no customer impact.",
+      "service": "notifications-worker",
+      "opened_at": "2026-03-17T18:40:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "messaging",
+        "escalate": false,
+        "key_facts": ["customer failure rate 0.0%", "no customer impact"]
+      }
+    },
+    {
+      "id": "inc-017",
+      "synthetic": true,
+      "title": "Edge blackhole in ap-southeast-1",
+      "body": "All customers in ap-southeast-1 see a blackhole at the edge. Other regions still serve objects.",
+      "service": "cdn-edge",
+      "opened_at": "2026-03-18T01:15:00Z",
+      "expected": {
+        "severity": "sev1",
+        "owning_team": "edge",
+        "escalate": true,
+        "key_facts": ["customer failure rate 100.0%", "owning team edge"]
+      }
+    },
+    {
+      "id": "inc-018",
+      "synthetic": true,
+      "title": "Billing records disagree with the ledger",
+      "body": "Billing records do not match the ledger for yesterday's invoices. The export file and the ledger totals differ.",
+      "service": "billing-exporter",
+      "opened_at": "2026-03-19T09:50:00Z",
+      "expected": {
+        "severity": "sev1",
+        "owning_team": "billing",
+        "escalate": true,
+        "key_facts": ["confirmed data loss", "owning team billing"]
+      }
+    },
+    {
+      "id": "inc-019",
+      "synthetic": true,
+      "title": "Recommendation errors this hour",
+      "body": "Recommendations error rate rose this hour. A slice of product pages omit the row.",
+      "service": "recommendations",
+      "opened_at": "2026-03-20T20:05:00Z",
+      "expected": {
+        "severity": "sev3",
+        "owning_team": "ml-platform",
+        "escalate": false,
+        "key_facts": ["customer failure rate 15.0%", "owning team ml-platform"]
+      }
+    },
+    {
+      "id": "inc-020",
+      "synthetic": true,
+      "title": "Status note did not publish",
+      "body": "Status page could not publish this morning's note. The product is unaffected. Dashboard reads customer failure rate 0.0% and no customer impact.",
+      "service": "status-page",
+      "opened_at": "2026-03-21T08:30:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "communications",
+        "escalate": false,
+        "key_facts": ["customer failure rate 0.0%", "no customer impact"]
+      }
+    }
+  ]
+}

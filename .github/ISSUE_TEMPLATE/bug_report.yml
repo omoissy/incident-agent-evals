@@ -1,0 +1,25 @@
+name: Bug report
+description: A failing case, a bad grade, or a report that attributes a delta to the wrong component.
+title: "[bug] "
+labels: []
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Include the command, the prompt version, and whether the provider was mock or live.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Regression report
+      description: Paste the relevant section of reports/regression.md or reports/v1-vs-v2.md.
+    validations:
+      required: false

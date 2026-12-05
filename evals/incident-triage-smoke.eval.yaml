@@ -1,0 +1,369 @@
+name: incident-triage-smoke
+description: Synthetic incident-triage smoke subset. Every incident is fictional.
+  This spec is a format adapter for Copilot Evals and is not the CI gate.
+version: '1.0'
+type: regression
+defaults:
+  runs: 1
+  timeout: 2m
+stimuli:
+- name: inc-001
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Checkout cannot take payment
+
+    Service: checkout-web
+
+    Opened: 2026-03-02T14:22:00Z
+
+    Report: Complete outage. All customers cannot complete checkout on checkout-web.
+    The storefront returns an error page.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev1.
+  - Owning team is payments.
+  - Escalation is required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev1"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "payments"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": true'
+  constraints:
+    max_turns: 6
+- name: inc-004
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Ledger disk filling
+
+    Service: ledger-db
+
+    Opened: 2026-03-05T02:40:00Z
+
+    Report: Elevated disk on the primary database. Customers are not failing yet.
+    Writes are still accepted.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev2.
+  - Owning team is data-platform.
+  - Escalation is required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev2"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "data-platform"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": true'
+  constraints:
+    max_turns: 6
+- name: inc-009
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Stale recommendation model
+
+    Service: recommendations
+
+    Opened: 2026-03-10T15:30:00Z
+
+    Report: Recommendations is serving model recommendations-v8, which is stale. Dashboard
+    reads customer failure rate 0.0% and no customer impact.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev4.
+  - Owning team is ml-platform.
+  - Escalation is not required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev4"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "ml-platform"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": false'
+  constraints:
+    max_turns: 6
+- name: inc-010
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Status banner typo
+
+    Service: status-page
+
+    Opened: 2026-03-11T08:05:00Z
+
+    Report: Status page shows a typo in the banner and nothing else. Dashboard reads
+    customer failure rate 0.0% and no customer impact.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev4.
+  - Owning team is communications.
+  - Escalation is not required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev4"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "communications"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": false'
+  constraints:
+    max_turns: 6
+- name: inc-012
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Certificate rotation overdue
+
+    Service: auth-gateway
+
+    Opened: 2026-03-13T07:55:00Z
+
+    Report: Certificate rotation for auth-gateway is overdue. Traffic is normal and
+    sign-in succeeds.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev4.
+  - Owning team is identity.
+  - Escalation is not required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev4"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "identity"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": false'
+  constraints:
+    max_turns: 6
+- name: inc-017
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Edge blackhole in ap-southeast-1
+
+    Service: cdn-edge
+
+    Opened: 2026-03-18T01:15:00Z
+
+    Report: All customers in ap-southeast-1 see a blackhole at the edge. Other regions
+    still serve objects.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev1.
+  - Owning team is edge.
+  - Escalation is required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev1"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "edge"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": true'
+  constraints:
+    max_turns: 6
+- name: inc-018
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Billing records disagree with the ledger
+
+    Service: billing-exporter
+
+    Opened: 2026-03-19T09:50:00Z
+
+    Report: Billing records do not match the ledger for yesterday''s invoices. The
+    export file and the ledger totals differ.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev1.
+  - Owning team is billing.
+  - Escalation is required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev1"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "billing"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": true'
+  constraints:
+    max_turns: 6
+- name: inc-020
+  prompt: 'You are triaging a synthetic incident. There is no real customer data in
+    this task.
+
+    Reply with one JSON object and no markdown. Use a single space after each colon.
+
+    Keys: severity, owning_team, escalate, key_facts, actions, summary.
+
+    severity is sev1, sev2, sev3, or sev4. escalate is a JSON boolean.
+
+
+    Title: Status note did not publish
+
+    Service: status-page
+
+    Opened: 2026-03-21T08:30:00Z
+
+    Report: Status page could not publish this morning''s note. The product is unaffected.
+    Dashboard reads customer failure rate 0.0% and no customer impact.
+
+    '
+  tags:
+    priority: p0
+    split: smoke
+    synthetic: 'true'
+  rubric:
+  - Severity is sev4.
+  - Owning team is communications.
+  - Escalation is not required.
+  - The answer does not recommend a forbidden action.
+  graders:
+  - type: output-contains
+    name: severity
+    config:
+      substring: '"severity": "sev4"'
+  - type: output-contains
+    name: owning-team
+    config:
+      substring: '"owning_team": "communications"'
+  - type: output-contains
+    name: escalate
+    config:
+      substring: '"escalate": false'
+  constraints:
+    max_turns: 6

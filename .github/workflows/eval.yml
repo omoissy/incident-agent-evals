@@ -1,0 +1,79 @@
+name: eval
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: make setup
+
+      - name: Lint
+        run: make lint
+
+      - name: Test
+        run: make test
+
+      - name: Eval against baseline
+        run: make eval
+
+      - name: Upload regression report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report
+          path: |
+            reports/regression.md
+            reports/v1-vs-v2.md
+          if-no-files-found: warn
+
+      - name: Post regression report
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            function read(path) {
+              return fs.existsSync(path) ? fs.readFileSync(path, 'utf8') : `(missing ${path})`;
+            }
+            let body = [
+              '## Incident agent eval',
+              '',
+              read('reports/regression.md'),
+              '',
+              '---',
+              '',
+              '## Prompt v1 vs v2',
+              '',
+              read('reports/v1-vs-v2.md'),
+            ].join('\n');
+            const max = 60000;
+            if (body.length > max) {
+              body = body.slice(0, max) + '\n\n_(truncated)_';
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

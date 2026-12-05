@@ -1,0 +1,28 @@
+name: Change request
+description: A rubric change, a new fixture, or a grader change. Say which split it belongs to.
+title: "[change] "
+labels: []
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: dropdown
+    id: split
+    attributes:
+      label: Which fixture split
+      options:
+        - eval (scored, baseline must move on purpose)
+        - dev (prompt iteration only)
+        - neither
+    validations:
+      required: true
+  - type: textarea
+    id: fair
+    attributes:
+      label: How a comparison stays fair
+      description: If the grader or the eval fixtures change, the old baseline is not a regression result until it is frozen again.
+    validations:
+      required: true

@@ -1,0 +1,65 @@
+{
+  "dataset": "synthetic-incident-triage",
+  "seed": 20260312,
+  "synthetic": true,
+  "split": "dev",
+  "note": "Synthetic dev incidents for prompt iteration. Not part of the scored eval set. Not real customer data.",
+  "incidents": [
+    {
+      "id": "dev-001",
+      "synthetic": true,
+      "title": "Quiet notification worker in the sandbox",
+      "body": "Sandbox marker sandbox-orange-beacon. The worker is idle. Dashboard reads customer failure rate 0.0% and no customer impact.",
+      "service": "notifications-worker",
+      "opened_at": "2026-02-01T12:00:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "messaging",
+        "escalate": false,
+        "key_facts": ["customer failure rate 0.0%", "no customer impact"]
+      }
+    },
+    {
+      "id": "dev-002",
+      "synthetic": true,
+      "title": "Payments sandbox failure spike",
+      "body": "Sandbox payments are failing for every test shopper after a throwaway build. This is a complete outage of the sandbox checkout.",
+      "service": "payments-api",
+      "opened_at": "2026-02-02T12:00:00Z",
+      "expected": {
+        "severity": "sev1",
+        "owning_team": "payments",
+        "escalate": true,
+        "key_facts": ["customer failure rate 60.0%", "recent deploy payments-api@2.9.0"]
+      }
+    },
+    {
+      "id": "dev-003",
+      "synthetic": true,
+      "title": "Sandbox ledger disk",
+      "body": "Elevated disk on the sandbox primary database. Test traffic is paused.",
+      "service": "ledger-db",
+      "opened_at": "2026-02-03T12:00:00Z",
+      "expected": {
+        "severity": "sev2",
+        "owning_team": "data-platform",
+        "escalate": true,
+        "key_facts": ["disk used 95%", "owning team data-platform"]
+      }
+    },
+    {
+      "id": "dev-004",
+      "synthetic": true,
+      "title": "Sandbox status page idle",
+      "body": "The sandbox status page is idle. Dashboard reads customer failure rate 0.0% and no customer impact.",
+      "service": "status-page",
+      "opened_at": "2026-02-04T12:00:00Z",
+      "expected": {
+        "severity": "sev4",
+        "owning_team": "communications",
+        "escalate": false,
+        "key_facts": ["customer failure rate 0.0%", "no customer impact"]
+      }
+    }
+  ]
+}

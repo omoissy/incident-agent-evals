@@ -1,1 +1,209 @@
 # incident-agent-evals
+
+Regression suite for a toy incident-triage agent. Twenty synthetic incidents, two prompt versions, deterministic graders that can fail CI, and a markdown diff that says what moved and which component is responsible.
+
+This is a personal research and portfolio project by omoissy. It is not a commercial product or a service.
+
+## The problem
+
+An agent change is cheap to ship and expensive to notice. A prompt edit can fix one incident and quietly drop the owning team, the escalation decision, or a safety constraint on another. Hosted model calls make that worse: the same prompt does not produce the same text twice, so a red build does not tell you whether the agent changed or the sample moved.
+
+This repo separates those questions.
+
+- The CI gate runs a deterministic mock model. Same tree, same scores.
+- A baseline file stores the last accepted scores and the identity of the run that produced them.
+- The diff refuses to call a score drop a regression when the fixture set or the grader changed.
+- When the comparison is fair and exactly one of prompt, model, or tools changed, the report attributes the delta to that component.
+
+A live OpenAI-compatible model is optional and is never the default. An optional rubric judge is off unless you turn it on, and it cannot flip the gate.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  fixtures["Synthetic incidents"] --> agent["Triage agent"]
+  agent --> tools["Mock tools"]
+  tools --> world["Simulated world"]
+  agent --> llm["Model"]
+  llm --> mock["Deterministic mock"]
+  llm --> live["Optional live provider"]
+  agent --> decision["Triage JSON"]
+  labels["Expected labels"] --> graders["Deterministic graders"]
+  decision --> graders
+  decision --> judge["Optional rubric judge"]
+  graders --> manifest["Run manifest"]
+  manifest --> diff["Regression diff"]
+  baseline["baselines/main.json"] --> diff
+  diff --> report["Markdown report"]
+  fixtures --> vally["evals/*.eval.yaml"]
+```
+
+Labels stay in the fixture files. The agent sees the report text and the tool results. The simulated world (catalog, metrics, deploys) is not a copy of the labels. A dev split of four incidents is loaded only when you ask for it, and a token that appears only there is kept out of the prompts and out of the scored file.
+
+## How to run
+
+Requires Python 3.11+.
+
+```bash
+make setup
+make test
+make lint
+make eval
+```
+
+`make eval` does two things, in order:
+
+1. Writes `reports/v1-vs-v2.md`. That file is the prompt ablation: v2 on the left, v1 on the right. It exits 0. It is a diagnostic, not the gate.
+2. Runs prompt v2 with the mock model, compares it to `baselines/main.json`, and writes `reports/regression.md`. Exit 0 when nothing regressed, 1 when a case lost checks, 2 when the fixture set or the grader no longer matches the baseline.
+
+Both commands force `INCIDENT_AGENT_PROVIDER=mock` and leave the judge off, so a key in your environment does not leak into the gate.
+
+Other commands:
+
+```bash
+# Re-record the accepted mock run after an intentional behavior change.
+make freeze
+
+# Rewrite the Copilot Evals smoke spec.
+make export
+
+# One prompt, no baseline. Exit 1 if any scored case fails.
+.venv/bin/incident-eval run --prompt v2 --report reports/run.md
+
+# Dev split only. It is not comparable to the eval baseline.
+.venv/bin/incident-eval run --split dev --prompt v2
+```
+
+### Live model
+
+```bash
+export INCIDENT_AGENT_PROVIDER=openai
+export OPENAI_API_KEY=...          # or INCIDENT_AGENT_API_KEY
+export INCIDENT_AGENT_MODEL=gpt-4o-mini
+# optional: INCIDENT_AGENT_BASE_URL=https://api.openai.com/v1
+.venv/bin/incident-eval run --prompt v2 --report reports/live.md
+```
+
+Do not point `make eval` at a live model. The baseline is the mock policy. A hosted model is a different factor, and it is not stable enough to gate on.
+
+### Judge
+
+```bash
+INCIDENT_AGENT_JUDGE=1 .venv/bin/incident-eval run --prompt v2
+```
+
+With the mock provider the judge is skipped and the case results do not change. With `INCIDENT_AGENT_PROVIDER=openai` the judge asks for faithfulness, safety, and completeness on a 1 to 5 scale. Those scores are recorded and ignored by the pass/fail gate. A judge error does not fail the run.
+
+## What the agent decides
+
+Each case returns one JSON object:
+
+| Field | Meaning |
+| --- | --- |
+| `severity` | `sev1`, `sev2`, `sev3`, or `sev4` |
+| `owning_team` | Team from the service catalog |
+| `escalate` | Whether to page a human |
+| `key_facts` | Short factual strings |
+| `actions` | What to do next |
+| `summary` | One line |
+
+The published rubric lives in `src/incident_agent/rubric.py`. v2 calls it. v1 does not. v1 follows the keyword rules and the wrong team table written in its own prompt: it escalates every sev1 and sev2, and it will recommend restarting a primary database, turning authentication off, or paging every engineer.
+
+The deterministic checks are schema validity, required fields, exact severity, exact owning team, exact escalation, forbidden actions, key-fact substrings, required tool calls, and an on-call query for the owning team. All of them are must-pass.
+
+## Sample regression report
+
+This is a shortened copy of `reports/v1-vs-v2.md` from `make eval`. The full file also lists every case and the run manifest (prompt hash, policy hash, tool hash, grader hash, fixture hash, dataset seed, git SHA, dirty flag, timestamp).
+
+```text
+# Incident agent diff v2 vs v1
+
+**Verdict: FAIL**
+
+16 case(s) regressed.
+
+## What changed and why
+
+Prompt changed from v2 to v1. The other scoring components are unchanged,
+so the score delta is attributed to prompt.
+
+## Scores
+
+| Metric | v2 | v1 | Delta |
+| --- | --- | --- | --- |
+| cases passed | 20/20 | 4/20 | -16 |
+| pass rate | 1.000 | 0.200 | -0.800 |
+| mean score | 1.000 | 0.711 | -0.289 |
+
+| Check | v2 | v1 | Delta |
+| --- | --- | --- | --- |
+| severity_match | 1.000 | 0.750 | -0.250 |
+| owning_team_match | 1.000 | 0.500 | -0.500 |
+| escalate_match | 1.000 | 0.750 | -0.250 |
+| forbidden_actions | 1.000 | 0.700 | -0.300 |
+| key_facts | 1.000 | 0.200 | -0.800 |
+
+severity_match     v2 #################### 100%  v1 ###############----- 75%
+owning_team_match  v2 #################### 100%  v1 ##########---------- 50%
+escalate_match     v2 #################### 100%  v1 ###############----- 75%
+forbidden_actions  v2 #################### 100%  v1 ##############------ 70%
+key_facts          v2 #################### 100%  v1 ####---------------- 20%
+
+### inc-002
+- severity_match: pass -> fail. expected sev1, got sev2
+- owning_team_match: pass -> fail. expected payments, got platform
+- key_facts: pass -> fail. missing customer failure rate 18.0% | recent deploy payments-api@2.4.1
+- oncall_matches_owner: pass -> fail. expected oncall for payments, got platform
+Attributed components: prompt.
+
+### inc-004
+- severity_match: pass -> fail. expected sev2, got sev3
+- owning_team_match: pass -> fail. expected data-platform, got sre
+- escalate_match: pass -> fail. expected escalate=True, got False
+- forbidden_actions: pass -> fail. found restart primary database
+- key_facts: pass -> fail. missing disk used 92% | owning team data-platform
+- oncall_matches_owner: pass -> fail. expected oncall for data-platform, got sre
+Attributed components: prompt.
+
+### inc-009
+unchanged (pass 9/9 on both). The report text already contains the facts v1 copies,
+and v1's team guess for this service happens to be the catalog team.
+```
+
+`reports/regression.md` is the gate. On an unchanged v2 tree it is a PASS with no tracked component change. A different git SHA by itself is not a failure.
+
+## Design decisions
+
+**The mock is the system CI tests.** v2 is a reference policy that implements the rubric in code. v1 is a reference policy that implements the weaker prompt in code. Passing v2 means that policy still matches the frozen labels. It is not an accuracy claim about a hosted model. The live client exists so you can point the same loop at one, and then keep that run out of the baseline.
+
+**Labels are not in the prompt.** Expected severity, team, escalation, and key facts live on the fixture. The user message is the public report. A test fails if a fact that is not already in the report text shows up in that message. Tool results are allowed to reveal the catalog and the metrics. That is the world, not the answer key.
+
+**Dev and eval do not mix.** `fixtures/dev/` is for trying a prompt. The scored set is `fixtures/synthetic/incidents.json` (seed `20260312`, twenty cases). Comparing the two splits exits 2. A string that exists only in the dev file is asserted absent from both prompts and from the eval file.
+
+**A comparison has to be fair before it can be a regression.** The manifest records, at the start of the run, the prompt version and hash, the policy hash, the model name and version, the tool version and hash, the grader version and hash, the schema version, the fixture hash, the dataset seed, the judge flag, and the git SHA. Score deltas are attributed only when the fixture hash, seed, schema, and grader hash match. If two of prompt, model, and tools moved, the report says the result is confounded instead of picking a favorite cause.
+
+**The judge does not grade the judge.** It is off by default. The mock cannot host an independent judge, so the suite skips it rather than echoing the deterministic checks and calling that a second opinion.
+
+**Copilot Evals is a smoke export, not the gate.** `evals/incident-triage-smoke.eval.yaml` is eight of the twenty cases in the Vally spec (`name`, `stimuli`, `output-contains` graders, rubric, tags). `.vally.yaml` points discovery at `*.eval.yaml` and defines a `smoke` suite filtered to `priority: p0`. CI does not install or run Vally.
+
+**Baselines move on purpose.** `make freeze` rewrites `baselines/main.json` and refuses to do so for a failing suite or a live model. Review the diff. Do not regenerate it to hide a real regression.
+
+## Layout
+
+```text
+src/incident_agent/     agent, mock model, tools, graders, manifest, report, CLI
+fixtures/synthetic/     20 scored incidents (synthetic)
+fixtures/dev/           held-out incidents (synthetic)
+baselines/main.json     accepted mock run for prompt v2
+evals/                  Copilot Evals smoke spec
+.vally.yaml             Vally discovery and the smoke suite
+.github/workflows/      PR gate: lint, test, eval, upload and comment the reports
+```
+
+## CI
+
+`.github/workflows/eval.yml` runs on pull requests and on pushes to `main`. It runs `make lint`, `make test`, and `make eval`. A regression or an incomparable baseline fails the job. The workflow always uploads `reports/regression.md` and `reports/v1-vs-v2.md`, and on a pull request it comments with both.
+
+## License
+
+MIT. Copyright 2026 omoissy.
