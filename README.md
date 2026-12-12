@@ -6,7 +6,7 @@
 
 A CI regression gate for an incident-triage agent: it scores every prompt change against 20 labeled incidents and says which component caused a score drop.
 
-**Headline result:** the gate catches a prompt downgrade. Prompt v2 passes 20/20 synthetic incidents and v1 passes 4/20. The diff attributes the drop to the prompt: owning-team accuracy falls from 100% to 50% and key facts from 100% to 20% ([results/v1-vs-v2.md](results/v1-vs-v2.md)).
+**Headline result:** the gate catches a prompt downgrade. Prompt v2 passes 20/20 synthetic incidents and v1 passes 4/20. The diff attributes the drop to the prompt: owning-team accuracy falls from 100% to 50% and key facts from 100% to 20%. The pass-rate drop is -0.80 with a 95% paired bootstrap interval of [-0.95, -0.60], so it is well outside case-sampling noise on 20 cases ([results/v1-vs-v2.md](results/v1-vs-v2.md)).
 
 > **Limits:** every score here comes from a deterministic mock model (reference policies written in code), not a hosted LLM. A live-model run with repeated trials is planned.
 
@@ -85,12 +85,32 @@ make freeze
 # Rewrite the Copilot Evals smoke spec.
 make export
 
+# Repeat each prompt 5 times and report pass^k and flaky cases.
+make reliability
+
 # One prompt, no baseline. Exit 1 if any scored case fails.
 .venv/bin/incident-eval run --prompt v2 --report reports/run.md
 
 # Dev split only. It is not comparable to the eval baseline.
 .venv/bin/incident-eval run --split dev --prompt v2
 ```
+
+### Confidence intervals and pass^k
+
+Twenty cases is a small sample, so every report has an **Uncertainty** section. Pass rates get a Wilson score interval, which does not collapse to [1, 1] when every case passes: 20/20 still leaves a 95% interval of [0.839, 1.000]. Mean scores get a percentile bootstrap over cases. A delta between two runs gets a paired bootstrap that resamples the same case ids on both sides (10,000 resamples, fixed seed), so the pairing is kept. The gate ignores these intervals and still fails on any per-case regression.
+
+`incident-eval reliability --prompt v2 --trials 5` runs the suite repeatedly and reports pass^k, the chance that k fresh trials of a case all pass, estimated as C(c, k) / C(n, k) from c passes in n trials (Yao et al., 2024, τ-bench). It also lists flaky cases, which pass in some trials and fail in others. The mock is deterministic, so its curve is flat (`make reliability`):
+
+```text
+5 trial(s), prompt v2, model mock-deterministic@1
+pass^1=1.000 ... pass^5=1.000
+flaky: none
+5 trial(s), prompt v1, model mock-deterministic@1
+pass^1=0.200 ... pass^5=0.200
+flaky: none
+```
+
+That flat curve is the point of the mock gate. With `INCIDENT_AGENT_PROVIDER=openai` pointed at a local open model, the same command shows how far pass^5 falls below pass^1. That run has not been done here.
 
 ### Live model
 

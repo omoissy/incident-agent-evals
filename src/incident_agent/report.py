@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from incident_agent.provenance import Manifest, changed_factors, comparability_issues
+from incident_agent.stats import bootstrap_mean, paired_bootstrap_delta, wilson
 from incident_agent.suite import CaseResult, SuiteRun
 
 CHECK_ORDER = (
@@ -68,6 +71,10 @@ def render_report(
         _dimension_table(left, right, left_label, right_label),
         "",
         _chart(left, right, left_label, right_label),
+        "",
+        "## Uncertainty",
+        "",
+        _uncertainty_table(left, right, left_label, right_label),
         "",
         "## Per case",
         "",
@@ -210,6 +217,52 @@ def _score_table(left: SuiteRun, right: SuiteRun, left_label: str, right_label: 
         f"| mean score | {left.mean_score:.3f} | {right.mean_score:.3f} | {right.mean_score - left.mean_score:+.3f} |",
     ]
     return "\n".join(lines)
+
+
+def _uncertainty_table(left: SuiteRun, right: SuiteRun, left_label: str, right_label: str) -> str:
+    """95% intervals: Wilson for a pass rate, a case bootstrap for a mean, a paired bootstrap for a delta."""
+    if not left.cases or not right.cases:
+        return "No cases to resample."
+    lines = [
+        f"| Metric (95% CI) | {left_label} | {right_label} | Delta, paired |",
+        "| --- | --- | --- | --- |",
+    ]
+    metrics: tuple[tuple[str, Callable[[CaseResult], float]], ...] = (
+        ("pass rate", _case_pass),
+        ("mean score", _case_fraction),
+    )
+    for name, value in metrics:
+        before = {case.incident_id: value(case) for case in left.cases}
+        after = {case.incident_id: value(case) for case in right.cases}
+        delta = paired_bootstrap_delta(before, after) if set(before) & set(after) else None
+        if name == "pass rate":
+            left_ci = wilson(left.passed_cases, len(left.cases))
+            right_ci = wilson(right.passed_cases, len(right.cases))
+        else:
+            left_ci = bootstrap_mean(list(before.values()))
+            right_ci = bootstrap_mean(list(after.values()))
+        lines.append(
+            f"| {name} | {left_ci.text()} | {right_ci.text()} | {delta.text() if delta else 'no shared cases'} |"
+        )
+    lines.extend(
+        [
+            "",
+            "Pass rates use a Wilson score interval. Mean scores and paired deltas use a percentile",
+            f"bootstrap over {len(left.cases)} cases (10,000 resamples, fixed seed).",
+            "A delta resamples the same cases on both sides.",
+            "A delta interval that excludes 0 means the change is larger than case-sampling noise on this suite.",
+            "The gate does not use these intervals. It fails on any per-case regression.",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def _case_pass(case: CaseResult) -> float:
+    return 1.0 if case.passed else 0.0
+
+
+def _case_fraction(case: CaseResult) -> float:
+    return case.passed_checks / case.total_checks if case.total_checks else 0.0
 
 
 def _dimension_table(left: SuiteRun, right: SuiteRun, left_label: str, right_label: str) -> str:

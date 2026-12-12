@@ -8,6 +8,7 @@ from pathlib import Path
 
 from incident_agent.llm import ProviderError, judge_enabled_from_env
 from incident_agent.provenance import comparability_issues
+from incident_agent.reliability import measure, render
 from incident_agent.report import comparison_exit, render_report
 from incident_agent.suite import SuiteRun, execute, read_run, write_run
 from incident_agent.vally_export import export_smoke
@@ -37,6 +38,12 @@ def main(argv: list[str] | None = None) -> int:
     _add_common(freeze_parser)
     freeze_parser.add_argument("--out", type=Path, required=True)
     freeze_parser.set_defaults(func=_cmd_freeze)
+
+    reliability_parser = sub.add_parser("reliability", help="repeat one prompt and report pass^k per case")
+    _add_common(reliability_parser)
+    reliability_parser.add_argument("--trials", type=int, default=5)
+    reliability_parser.add_argument("--report", type=Path, default=None)
+    reliability_parser.set_defaults(func=_cmd_reliability)
 
     export_parser = sub.add_parser("export-vally", help="write the Copilot Evals smoke spec")
     export_parser.add_argument("--out", type=Path, required=True)
@@ -125,6 +132,28 @@ def _cmd_freeze(args: argparse.Namespace) -> int:
         return 1
     write_run(args.out, run)
     print(f"wrote {args.out}")
+    return 0
+
+
+def _cmd_reliability(args: argparse.Namespace) -> int:
+    if args.trials < 1:
+        print("--trials must be at least 1", file=sys.stderr)
+        return 2
+    root = _root(args)
+    runs = [
+        execute(root, prompt_version=args.prompt, split=args.split, judge=False, capture_git=False)
+        for _ in range(args.trials)
+    ]
+    result = measure(runs)
+    model = f"{runs[0].manifest.model}@{runs[0].manifest.model_version}"
+    print(f"{args.trials} trial(s), prompt {args.prompt}, model {model}")
+    for k, value in result.curve.items():
+        print(f"pass^{k}={value:.3f}")
+    print("flaky: " + (", ".join(result.flaky) or "none"))
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(render(result, prompt=args.prompt, model=model), encoding="utf-8")
+        print(f"wrote {args.report}")
     return 0
 
 
