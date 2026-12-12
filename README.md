@@ -1,5 +1,23 @@
 # incident-agent-evals
 
+[![eval](https://github.com/omoissy/incident-agent-evals/actions/workflows/eval.yml/badge.svg)](https://github.com/omoissy/incident-agent-evals/actions/workflows/eval.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+
+A CI regression gate for an incident-triage agent: it scores every prompt change against 20 labeled incidents and says which component caused a score drop.
+
+**Headline result:** the gate catches a prompt downgrade. Prompt v2 passes 20/20 synthetic incidents and v1 passes 4/20. The diff attributes the drop to the prompt: owning-team accuracy falls from 100% to 50% and key facts from 100% to 20% ([results/v1-vs-v2.md](results/v1-vs-v2.md)).
+
+> **Limits:** every score here comes from a deterministic mock model (reference policies written in code), not a hosted LLM. A live-model run with repeated trials is planned.
+
+![make eval running the v2 vs v1 comparison and the regression gate](docs/make-eval.gif)
+
+**Quickstart** (Python 3.11+, Make):
+
+```bash
+make check   # creates .venv, then lint, tests, and the eval gate
+```
+
 Regression suite for a toy incident-triage agent. Twenty synthetic incidents, two prompt versions, deterministic graders that can fail CI, and a markdown diff that says what moved and which component is responsible.
 
 This is a personal research and portfolio project by omoissy. It is not a commercial product or a service.
