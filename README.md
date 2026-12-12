@@ -151,7 +151,7 @@ The deterministic checks are schema validity, required fields, exact severity, e
 
 ## Sample regression report
 
-This is a shortened copy of [`results/v1-vs-v2.md`](results/v1-vs-v2.md), the committed output of the same comparison `make eval` runs (`incident-eval compare --left v2 --right v1` with the mock provider and the judge off). It was generated from a clean checkout of commit `2d2ec41` (the manifest in the file records `git dirty: no`). Every number below, including the per-check rates, is in that file. The full file also lists every case and the run manifest (prompt hash, policy hash, tool hash, grader hash, fixture hash, dataset seed, git SHA, dirty flag, timestamp). `make eval` writes a fresh copy to `reports/`, which is not committed.
+This is a shortened copy of [`results/v1-vs-v2.md`](results/v1-vs-v2.md), the committed output of the same comparison `make eval` runs (`incident-eval compare --left v2 --right v1` with the mock provider and the judge off). It was generated from a clean checkout of commit `771d234` (the manifest in the file records `git dirty: no`). Every number below, including the per-check rates, is in that file. The full file also lists every case and the run manifest (prompt hash, policy hash, tool hash, grader hash, fixture hash, dataset seed, git SHA, dirty flag, timestamp). `make eval` writes a fresh copy to `reports/`, which is not committed.
 
 ```text
 # Incident agent diff v2 vs v1
@@ -172,6 +172,13 @@ so the score delta is attributed to prompt.
 | cases passed | 20/20 | 4/20 | -16 |
 | pass rate | 1.000 | 0.200 | -0.800 |
 | mean score | 1.000 | 0.711 | -0.289 |
+
+## Uncertainty
+
+| Metric (95% CI) | v2 | v1 | Delta, paired |
+| --- | --- | --- | --- |
+| pass rate | 1.000 [0.839, 1.000] | 0.200 [0.081, 0.416] | -0.800 [-0.950, -0.600] |
+| mean score | 1.000 [1.000, 1.000] | 0.711 [0.622, 0.800] | -0.289 [-0.378, -0.200] |
 
 | Check | v2 | v1 | Delta |
 | --- | --- | --- | --- |

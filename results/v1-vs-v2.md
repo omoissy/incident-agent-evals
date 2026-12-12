@@ -25,9 +25,9 @@ Prompt changed from v2 (0d5e7daf3639) to v1 (411bff133a63). The other scoring co
 | dataset seed | 20260312 | 20260312 |
 | judge | off | off |
 | schema | triage-output-1 | triage-output-1 |
-| git sha | 2d2ec4123127a4b6e5f43d484e1c7dac0415214d | 2d2ec4123127a4b6e5f43d484e1c7dac0415214d |
+| git sha | 771d23481f3a3e04e74b5ef66c797e50fa7e51b8 | 771d23481f3a3e04e74b5ef66c797e50fa7e51b8 |
 | git dirty | no | no |
-| created | 2026-12-08T14:08:03+00:00 | 2026-12-08T14:08:03+00:00 |
+| created | 2026-12-12T05:37:50+00:00 | 2026-12-12T05:37:50+00:00 |
 
 ## Scores
 
@@ -65,6 +65,19 @@ xychart-beta
     bar "v2" [1.00, 1.00, 1.00, 1.00, 1.00]
     bar "v1" [0.75, 0.50, 0.75, 0.70, 0.20]
 ```
+
+## Uncertainty
+
+| Metric (95% CI) | v2 | v1 | Delta, paired |
+| --- | --- | --- | --- |
+| pass rate | 1.000 [0.839, 1.000] | 0.200 [0.081, 0.416] | -0.800 [-0.950, -0.600] |
+| mean score | 1.000 [1.000, 1.000] | 0.711 [0.622, 0.800] | -0.289 [-0.378, -0.200] |
+
+Pass rates use a Wilson score interval. Mean scores and paired deltas use a percentile
+bootstrap over 20 cases (10,000 resamples, fixed seed).
+A delta resamples the same cases on both sides.
+A delta interval that excludes 0 means the change is larger than case-sampling noise on this suite.
+The gate does not use these intervals. It fails on any per-case regression.
 
 ## Per case
 
