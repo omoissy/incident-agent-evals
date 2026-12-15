@@ -15,6 +15,11 @@ concurrency:
 jobs:
   regression:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.11 is the oldest version pyproject.toml accepts.
+        python-version: ["3.11", "3.12"]
     permissions:
       contents: read
       pull-requests: write
@@ -25,7 +30,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install
         run: make setup
@@ -40,7 +45,7 @@ jobs:
         run: make eval
 
       - name: Upload regression report
-        if: always()
+        if: always() && matrix.python-version == '3.12'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: regression-report
@@ -50,7 +55,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Post regression report
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && matrix.python-version == '3.12'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
