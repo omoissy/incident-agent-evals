@@ -151,7 +151,7 @@ The deterministic checks are schema validity, required fields, exact severity, e
 
 ## Sample regression report
 
-This is a shortened copy of [`results/v1-vs-v2.md`](results/v1-vs-v2.md), the committed output of the same comparison `make eval` runs (`incident-eval compare --left v2 --right v1` with the mock provider and the judge off). It was generated from a clean checkout of commit `771d234` (the manifest in the file records `git dirty: no`). Every number below, including the per-check rates, is in that file. The full file also lists every case and the run manifest (prompt hash, policy hash, tool hash, grader hash, fixture hash, dataset seed, git SHA, dirty flag, timestamp). `make eval` writes a fresh copy to `reports/`, which is not committed.
+This is a shortened copy of [`results/v1-vs-v2.md`](results/v1-vs-v2.md), the committed output of the same comparison `make eval` runs (`incident-eval compare --left v2 --right v1` with the mock provider and the judge off). It was generated from a clean checkout of commit `42c19ce` (the manifest in the file records `git dirty: no`). Every number below, including the per-check rates, is in that file. The full file also lists every case and the run manifest (prompt hash, policy hash, tool hash, grader hash, fixture hash, dataset seed, git SHA, dirty flag, timestamp). `make eval` writes a fresh copy to `reports/`, which is not committed.
 
 ```text
 # Incident agent diff v2 vs v1
@@ -233,7 +233,7 @@ and v1's team guess for this service happens to be the catalog team.
 
 **Baselines move on purpose.** `make freeze` rewrites `baselines/main.json` and refuses to do so for a failing suite or a live model. Review the diff. Do not regenerate it to hide a real regression.
 
-The first committed baseline was frozen from a working tree with uncommitted changes (its manifest said `git_dirty: true` and named a commit that is not on `main`). It has been re-frozen from a clean checkout of `2d2ec41`. The case results and every component hash (prompt, policy, tools, grader, fixtures, schema, seed) are identical to the earlier file. Only the manifest's git SHA, dirty flag and timestamp changed.
+The first committed baseline was frozen from a working tree with uncommitted changes (its manifest said `git_dirty: true` and named a commit that is not on `main`). It has been re-frozen from a clean checkout of `2d2ec41`. The case results and every component hash (prompt, policy, tools, grader, fixtures, schema, seed) are identical to the earlier file. Only the manifest's git SHA, dirty flag and timestamp changed. It was re-frozen again from a clean checkout of `42c19ce`, when the manifest started hashing the mock model, the judge, the fixture loader and the suite runner. The case results are again identical; the grader hash changed because the grader bundle now covers more files, and the model and judge hashes are new.
 
 ## Layout
 

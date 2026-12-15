@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "created_at": "2026-12-08T14:08:12+00:00",
-    "git_sha": "2d2ec4123127a4b6e5f43d484e1c7dac0415214d",
+    "created_at": "2026-12-15T10:31:03+00:00",
+    "git_sha": "42c19cef375b05a0c7f58d8c71369adbc7f99df5",
     "git_dirty": false,
     "prompt_version": "v2",
     "prompt_hash": "0d5e7daf3639674699dd7aced15232b56d98cc4eb02285a92799eea39b9f2300",
@@ -11,7 +11,7 @@
     "tool_version": "catalog-2026.1",
     "tool_hash": "42988f7bd9cd74721d87c706f14e0ad6071e84683971c06d0a922f036752a94b",
     "grader_version": "det-1",
-    "grader_hash": "7adfa0479b85a85fd1ce469183ed4275f58b5604dbfc47908e2283673fd2aba5",
+    "grader_hash": "594e120755d5803ada7a3ce509fdfd919fbd745e55c9337a28a476aa4220e4c7",
     "judge_version": "rubric-1",
     "judge_enabled": false,
     "schema_version": "triage-output-1",
@@ -26,8 +26,15 @@
       "src/incident_agent/tools.py": "b160b98ec7f46c54fcdc89d75a7192fa1985723d7c9d51f521ba24a2ed9e7064",
       "src/incident_agent/world.py": "2d7be8cf21dc55d19dcb8374c9b6a227aaccb3abb2caae95d95fe66ac091433a",
       "src/incident_agent/graders.py": "b45dee641b2a4153639ccbfcb5c3d20247ee13c1a79813977a4200559e602317",
-      "src/incident_agent/schema.py": "31c2799b1e3cd5933fbc026635bda36685d13976a00c5af1058d1d82ceb0c5a7"
-    }
+      "src/incident_agent/schema.py": "31c2799b1e3cd5933fbc026635bda36685d13976a00c5af1058d1d82ceb0c5a7",
+      "src/incident_agent/fixtures.py": "3f7d289c15141b0733554455dd1b6628fb0085b2ef1eee65595fda60afc67a80",
+      "src/incident_agent/suite.py": "c3251aed8c47efd91e53fc592a2157d00d074073f3915fdac4d38cd6094bbc78",
+      "src/incident_agent/llm.py": "f8bc08e8ed16c51b3a8fed9eece7bf3679675f81ae041ce50b8082bb32a610c7",
+      "src/incident_agent/messages.py": "bb822d7c41d52cd64f066059c493c2024fda6c3c5e7ac0f6d56ca0402b3f13d7",
+      "src/incident_agent/judge.py": "ccff286656509dc80484a3d391f4b5ab03a941ac2037ac46fb1de1517062d1d7"
+    },
+    "model_hash": "0625cedea4755e34b2db288604d749dbdb0162aaa98e2f373bb2aadb493e8f9d",
+    "judge_hash": "f1ebfd6d4ee480958a33a875d18b12322f7f6f1b858bc328c754478ee1d702de"
   },
   "summary": {
     "cases": 20,
