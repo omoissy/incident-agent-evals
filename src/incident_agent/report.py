@@ -158,14 +158,26 @@ def _describe_factors(left: Manifest, right: Manifest, factors: list[str]) -> st
             f"to {right.prompt_version} ({right.prompt_hash[:12]})."
         )
     if "model" in factors:
-        bits.append(f"Model changed from {left.model}@{left.model_version} to {right.model}@{right.model_version}.")
+        if (left.model, left.model_version) != (right.model, right.model_version):
+            bits.append(f"Model changed from {left.model}@{left.model_version} to {right.model}@{right.model_version}.")
+        else:
+            bits.append(
+                f"Model code changed (model hash {_short(left.model_hash)} to {_short(right.model_hash)}) "
+                f"while the name stayed {right.model}@{right.model_version}."
+            )
     if "tools" in factors:
         bits.append(f"Tools changed from {left.tool_version} to {right.tool_version}.")
     if "grader" in factors:
         bits.append(f"Grader changed from {left.grader_version} to {right.grader_version}.")
     if "fixtures" in factors:
         bits.append("The fixture set hash changed.")
+    if "judge" in factors:
+        bits.append(f"Judge changed (judge hash {_short(left.judge_hash)} to {_short(right.judge_hash)}).")
     return " ".join(bits)
+
+
+def _short(value: str | None) -> str:
+    return value[:12] if value else "missing"
 
 
 def _manifest_table(left: Manifest, right: Manifest, left_label: str, right_label: str) -> str:
@@ -174,6 +186,7 @@ def _manifest_table(left: Manifest, right: Manifest, left_label: str, right_labe
         ("prompt hash", left.prompt_hash[:12], right.prompt_hash[:12]),
         ("policy hash", left.policy_hash[:12], right.policy_hash[:12]),
         ("model", f"{left.model}@{left.model_version}", f"{right.model}@{right.model_version}"),
+        ("model hash", _short(left.model_hash), _short(right.model_hash)),
         ("tools", left.tool_version, right.tool_version),
         ("tool hash", left.tool_hash[:12], right.tool_hash[:12]),
         ("grader", left.grader_version, right.grader_version),
@@ -182,6 +195,7 @@ def _manifest_table(left: Manifest, right: Manifest, left_label: str, right_labe
         ("split", left.split, right.split),
         ("dataset seed", str(left.dataset_seed), str(right.dataset_seed)),
         ("judge", "on" if left.judge_enabled else "off", "on" if right.judge_enabled else "off"),
+        ("judge hash", _short(left.judge_hash), _short(right.judge_hash)),
         ("schema", left.schema_version, right.schema_version),
         ("git sha", left.git_sha or "unknown", right.git_sha or "unknown"),
         ("git dirty", _dirty(left.git_dirty), _dirty(right.git_dirty)),
