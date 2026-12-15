@@ -16,18 +16,20 @@ Prompt changed from v2 (0d5e7daf3639) to v1 (411bff133a63). The other scoring co
 | prompt hash | 0d5e7daf3639 | 411bff133a63 |
 | policy hash | a08c57cc6929 | 029caff71817 |
 | model | mock-deterministic@1 | mock-deterministic@1 |
+| model hash | 0625cedea475 | 0625cedea475 |
 | tools | catalog-2026.1 | catalog-2026.1 |
 | tool hash | 42988f7bd9cd | 42988f7bd9cd |
 | grader | det-1 | det-1 |
-| grader hash | 7adfa0479b85 | 7adfa0479b85 |
+| grader hash | 594e120755d5 | 594e120755d5 |
 | fixtures | 16c59dcde180 | 16c59dcde180 |
 | split | eval | eval |
 | dataset seed | 20260312 | 20260312 |
 | judge | off | off |
+| judge hash | f1ebfd6d4ee4 | f1ebfd6d4ee4 |
 | schema | triage-output-1 | triage-output-1 |
-| git sha | 771d23481f3a3e04e74b5ef66c797e50fa7e51b8 | 771d23481f3a3e04e74b5ef66c797e50fa7e51b8 |
+| git sha | 42c19cef375b05a0c7f58d8c71369adbc7f99df5 | 42c19cef375b05a0c7f58d8c71369adbc7f99df5 |
 | git dirty | no | no |
-| created | 2026-12-12T05:37:50+00:00 | 2026-12-12T05:37:50+00:00 |
+| created | 2026-12-15T10:31:03+00:00 | 2026-12-15T10:31:03+00:00 |
 
 ## Scores
 

@@ -36,7 +36,30 @@ TOOL_FILES = (
 GRADER_FILES = (
     "src/incident_agent/graders.py",
     "src/incident_agent/schema.py",
+    "src/incident_agent/fixtures.py",
+    "src/incident_agent/suite.py",
 )
+MODEL_FILES = (
+    "src/incident_agent/llm.py",
+    "src/incident_agent/messages.py",
+)
+JUDGE_FILES = ("src/incident_agent/judge.py",)
+HASHED_FILES = (*POLICY_FILES, *TOOL_FILES, *GRADER_FILES, *MODEL_FILES, *JUDGE_FILES)
+
+# Every other module in src/incident_agent, and why a change to it cannot change a score.
+# tests/test_provenance.py fails when a module is in neither list.
+NOT_HASHED = {
+    "__init__.py": "package marker",
+    "__main__.py": "calls the CLI",
+    "cli.py": "argument parsing and file output",
+    "hashutil.py": "a change to it changes every hash, so it is never silent",
+    "provenance.py": "builds the manifest itself",
+    "reliability.py": "summarizes finished runs",
+    "report.py": "renders finished runs",
+    "stats.py": "confidence intervals in reports; the gate does not use them",
+    "vally_export.py": "writes an export file from the fixtures",
+    "versions.py": "its values are recorded as manifest fields",
+}
 
 
 @dataclass(frozen=True)
@@ -60,6 +83,8 @@ class Manifest:
     split: str
     fixture_hash: str
     source_hashes: dict[str, str]
+    model_hash: str | None = None
+    judge_hash: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -82,6 +107,8 @@ class Manifest:
             "split": self.split,
             "fixture_hash": self.fixture_hash,
             "source_hashes": self.source_hashes,
+            "model_hash": self.model_hash,
+            "judge_hash": self.judge_hash,
         }
 
     @classmethod
@@ -106,6 +133,8 @@ class Manifest:
             split=str(payload["split"]),
             fixture_hash=str(payload["fixture_hash"]),
             source_hashes={str(k): str(v) for k, v in dict(payload["source_hashes"]).items()},
+            model_hash=payload.get("model_hash"),
+            judge_hash=payload.get("judge_hash"),
         )
 
 
@@ -122,7 +151,7 @@ def build_manifest(
     git_dirty: bool | None = None,
     capture_git: bool = True,
 ) -> Manifest:
-    source_hashes = {relative: file_hash(root / relative) for relative in (*POLICY_FILES, *TOOL_FILES, *GRADER_FILES)}
+    source_hashes = {relative: file_hash(root / relative) for relative in HASHED_FILES}
     if capture_git and git_sha is None and git_dirty is None:
         discovered_sha, discovered_dirty = git_state(root)
         git_sha = discovered_sha
@@ -147,6 +176,8 @@ def build_manifest(
         split=split,
         fixture_hash=file_hash(fixture_path(root, split)),
         source_hashes=source_hashes,
+        model_hash=_bundle(source_hashes, MODEL_FILES),
+        judge_hash=_bundle(source_hashes, JUDGE_FILES),
     )
 
 
@@ -202,6 +233,8 @@ def comparability_issues(left: Manifest, right: Manifest) -> list[str]:
         issues.append("decision schema version differs")
     if left.judge_enabled != right.judge_enabled:
         issues.append("judge participation differs; keep the judge off for a gated comparison")
+    if None in (left.model_hash, right.model_hash, left.judge_hash, right.judge_hash):
+        issues.append("a manifest has no model or judge source hash; freeze a new baseline")
     return issues
 
 
@@ -214,7 +247,7 @@ def changed_factors(left: Manifest, right: Manifest) -> list[str]:
         or left.policy_hash != right.policy_hash
     ):
         factors.append("prompt")
-    if left.model != right.model or left.model_version != right.model_version:
+    if left.model != right.model or left.model_version != right.model_version or left.model_hash != right.model_hash:
         factors.append("model")
     if left.tool_version != right.tool_version or left.tool_hash != right.tool_hash:
         factors.append("tools")
@@ -222,4 +255,6 @@ def changed_factors(left: Manifest, right: Manifest) -> list[str]:
         factors.append("grader")
     if left.fixture_hash != right.fixture_hash or left.dataset_seed != right.dataset_seed:
         factors.append("fixtures")
+    if left.judge_version != right.judge_version or left.judge_hash != right.judge_hash:
+        factors.append("judge")
     return factors
