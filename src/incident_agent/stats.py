@@ -95,7 +95,11 @@ def wilson(passed: int, total: int, *, z: float = 1.959964) -> Interval:
     denom = 1 + z * z / total
     center = (p + z * z / (2 * total)) / denom
     half = z * sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / denom
-    return Interval(p, max(0.0, center - half), min(1.0, center + half))
+    # At 0 or all passes the exact bound is 0 or 1; rounding can land just inside it and
+    # leave the estimate outside its own interval, so set the exact value.
+    low = 0.0 if passed == 0 else max(0.0, center - half)
+    high = 1.0 if passed == total else min(1.0, center + half)
+    return Interval(p, low, high)
 
 
 def pass_hat_k(passes: int, trials: int, k: int) -> float:
