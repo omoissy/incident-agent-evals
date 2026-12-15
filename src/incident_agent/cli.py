@@ -126,6 +126,13 @@ def _cmd_freeze(args: argparse.Namespace) -> int:
     if run.manifest.model != MOCK_MODEL:
         print("freeze the mock provider only; a live model is not a stable baseline", file=sys.stderr)
         return 2
+    if run.manifest.git_dirty is not False:
+        state = "has uncommitted changes" if run.manifest.git_dirty else "is not a git checkout"
+        print(
+            f"refusing to freeze: the working tree {state}, so the baseline could not name the code it came from",
+            file=sys.stderr,
+        )
+        return 2
     failed = [case.incident_id for case in run.cases if not case.passed]
     if failed:
         print("refusing to freeze a failing suite: " + ", ".join(failed), file=sys.stderr)
