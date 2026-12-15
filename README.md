@@ -231,7 +231,7 @@ and v1's team guess for this service happens to be the catalog team.
 
 **Copilot Evals is a smoke export, not the gate.** `evals/incident-triage-smoke.eval.yaml` is eight of the twenty cases in the Vally spec (`name`, `stimuli`, `output-contains` graders, rubric, tags). `.vally.yaml` points discovery at `*.eval.yaml` and defines a `smoke` suite filtered to `priority: p0`. CI does not install or run Vally.
 
-**Baselines move on purpose.** `make freeze` rewrites `baselines/main.json` and refuses to do so for a failing suite or a live model. Review the diff. Do not regenerate it to hide a real regression.
+**Baselines move on purpose.** `make freeze` rewrites `baselines/main.json` and refuses to do so for a failing suite, a live model, or a working tree with uncommitted changes (the baseline has to name the commit it came from). Review the diff. Do not regenerate it to hide a real regression.
 
 The first committed baseline was frozen from a working tree with uncommitted changes (its manifest said `git_dirty: true` and named a commit that is not on `main`). It has been re-frozen from a clean checkout of `2d2ec41`. The case results and every component hash (prompt, policy, tools, grader, fixtures, schema, seed) are identical to the earlier file. Only the manifest's git SHA, dirty flag and timestamp changed. It was re-frozen again from a clean checkout of `42c19ce`, when the manifest started hashing the mock model, the judge, the fixture loader and the suite runner. The case results are again identical; the grader hash changed because the grader bundle now covers more files, and the model and judge hashes are new.
 
