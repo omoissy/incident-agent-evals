@@ -42,7 +42,7 @@ def test_openai_compatible_client_reads_a_local_completion() -> None:
     seen: dict[str, object] = {}
 
     class Handler(BaseHTTPRequestHandler):
-        def do_POST(self) -> None:  # noqa: N802 - stdlib name
+        def do_POST(self) -> None:
             length = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(length)
             seen["body"] = json.loads(raw.decode("utf-8"))

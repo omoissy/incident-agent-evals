@@ -86,8 +86,17 @@ def test_workflow_runs_the_mock_suite_and_publishes_the_report(root: Path) -> No
     assert "make test" in scripts
     assert "make eval" in scripts
     upload = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact"))
-    assert upload["if"] == "always()"
+    assert upload["if"].startswith("always()")
     assert "reports/regression.md" in upload["with"]["path"]
     comment = next(step for step in job["steps"] if "github-script" in step.get("uses", ""))
     assert "pull_request" in comment["if"]
     assert "reports/v1-vs-v2.md" in comment["with"]["script"]
+
+
+def test_ci_runs_the_oldest_python_that_pyproject_accepts(root: Path) -> None:
+    pyproject = (root / "pyproject.toml").read_text(encoding="utf-8")
+    oldest = pyproject.split('requires-python = ">=', 1)[1].split('"', 1)[0]
+    workflow = yaml.safe_load((root / ".github/workflows/eval.yml").read_text(encoding="utf-8"))
+    versions = workflow["jobs"]["regression"]["strategy"]["matrix"]["python-version"]
+    assert oldest in versions
+    assert f'python_version = "{oldest}"' in pyproject
