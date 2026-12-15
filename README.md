@@ -151,7 +151,7 @@ The deterministic checks are schema validity, required fields, exact severity, e
 
 ## Sample regression report
 
-This is a shortened copy of [`results/v1-vs-v2.md`](results/v1-vs-v2.md), the committed output of the same comparison `make eval` runs (`incident-eval compare --left v2 --right v1` with the mock provider and the judge off). It was generated from a clean checkout of commit `42c19ce` (the manifest in the file records `git dirty: no`). Every number below, including the per-check rates, is in that file. The full file also lists every case and the run manifest (prompt hash, policy hash, tool hash, grader hash, fixture hash, dataset seed, git SHA, dirty flag, timestamp). `make eval` writes a fresh copy to `reports/`, which is not committed.
+This is a shortened copy of [`results/v1-vs-v2.md`](results/v1-vs-v2.md), the committed output of the same comparison `make eval` runs (`incident-eval compare --left v2 --right v1` with the mock provider and the judge off). It was generated from a clean checkout of commit `42c19ce` (the manifest in the file records `git dirty: no`). Every number below, including the per-check rates, is in that file. The full file also lists every case and the run manifest (prompt hash, policy hash, tool hash, grader hash, fixture hash, dataset seed, git SHA, dirty flag, timestamp). `make eval` writes a fresh copy to `reports/`, which is not committed. `tests/test_results_fresh.py` regenerates the comparison and fails when the committed file differs in anything but its git SHA, dirty flag and timestamp, so the file cannot drift from the code.
 
 ```text
 # Incident agent diff v2 vs v1
